@@ -1,0 +1,86 @@
+/* ===== Personnalisation du site « L'IA et l'Éducation » ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+img { max-width: 100%; height: auto; }
+
+/* Texte des articles */
+.article-text { max-width: 52rem; margin: 0 auto; }
+.article-text p { text-align: left; line-height: 1.8; margin-bottom: 1.4em; hyphens: auto; -webkit-hyphens: auto; }
+.article-text h2 { margin-top: 1.6em; }
+.post > header.major h1 { font-size: 2.2rem; line-height: 1.2; }
+.post.featured .article-text { margin-bottom: 2rem; }
+
+/* Appels de notes */
+sup a.fn { text-decoration: none; border-bottom: none; font-weight: 700; padding: 0 .15em; color: #4acaa8; }
+sup a.fn:hover { text-decoration: underline; }
+:target { background: rgba(74, 202, 168, .22); transition: background .4s; }
+
+/* Notes de bas de page */
+.notes-box { max-width: 52rem; margin: 3rem auto 2rem; border-top: 2px solid rgba(160,160,160,.3); padding-top: 1.2rem; }
+.notes-box h3 { font-size: 1.1rem; }
+ol.notes { font-size: .82rem; line-height: 1.55; padding-left: 2rem; }
+ol.notes li { margin-bottom: .6rem; overflow-wrap: anywhere; word-break: break-word; }
+ol.notes a.back { text-decoration: none; border-bottom: none; margin-left: .3rem; }
+
+/* Figures, tableaux, graphiques */
+figure.fig { margin: 2rem auto; max-width: 52rem; text-align: center; }
+figure.fig img { border: 1px solid rgba(160,160,160,.35); border-radius: 6px; background: #fff; display: block; margin: 0 auto; }
+figure.fig-wide img { width: 100%; max-width: 46rem; }
+figure.fig figcaption { font-size: .82rem; line-height: 1.5; opacity: .85; margin-top: .7rem; font-style: italic; }
+.chart-box { position: relative; width: 100%; max-width: 40rem; height: var(--h, 320px); margin: 0 auto; }
+
+/* Quiz */
+.quiz-section { max-width: 52rem; margin: 3.5rem auto 2rem; padding: 1.5rem; border: 2px solid rgba(74,202,168,.5); border-radius: 10px; }
+.quiz-section h2 { margin-top: 0; font-size: 1.4rem; }
+.quiz-progress { height: 8px; background: rgba(160,160,160,.25); border-radius: 4px; overflow: hidden; margin-bottom: .6rem; }
+.quiz-progress > div { height: 100%; width: 0; background: #4acaa8; transition: width .3s; }
+.quiz-count { font-size: .85rem; opacity: .8; margin-bottom: .8rem; }
+.quiz-q { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin-bottom: 1rem; }
+.quiz-opts { list-style: none; padding: 0; margin: 0; }
+.quiz-opts li { margin: 0 0 .6rem; padding: 0; }
+.quiz-opts button { display: block; width: 100%; text-align: left; white-space: normal; height: auto; line-height: 1.4; padding: .8rem 1rem; font-size: .95rem; letter-spacing: normal; text-transform: none; border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(160,160,160,.4); background: transparent; cursor: pointer; }
+.quiz-opts button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #4acaa8; }
+.quiz-opts button.ok { background: #2e9e7a; color: #fff; box-shadow: none; }
+.quiz-opts button.bad { background: #c0392b; color: #fff; box-shadow: none; }
+.quiz-opts button:disabled { cursor: default; }
+.quiz-feedback { min-height: 1.5rem; font-weight: 600; margin: .4rem 0 1rem; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.quiz-result { text-align: center; padding: 1rem 0; }
+.quiz-result .score { font-size: 2.4rem; font-weight: 800; }
+
+/* Navigation de bas de page */
+ul.pager { margin-top: 2.5rem; flex-wrap: wrap; justify-content: space-between; }
+
+/* Bibliographie */
+.bib-list { list-style: none; padding: 0; }
+.bib-list li { margin-bottom: 1.1rem; padding-left: 2rem; text-indent: -2rem; line-height: 1.6; overflow-wrap: anywhere; word-break: break-word; font-size: .92rem; }
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 980px) {
+  .article-text, .notes-box, .quiz-section, figure.fig { max-width: 100%; }
+}
+@media screen and (max-width: 736px) {
+  .post > header.major h1 { font-size: 1.7rem; }
+  .article-text p { font-size: .98rem; line-height: 1.7; }
+  .quiz-section { padding: 1rem; }
+  .quiz-q { font-size: 1.05rem; }
+  .chart-box { height: min(var(--h, 320px), 78vw); }
+  ul.pager { flex-direction: column; align-items: stretch; }
+  ul.pager li { padding: .3rem 0 !important; }
+  ul.pager .button { width: 100%; white-space: normal; height: auto; line-height: 1.4; padding: .7rem 1rem; }
+  ol.notes { font-size: .78rem; padding-left: 1.5rem; }
+}
+@media screen and (max-width: 480px) {
+  .post > header.major h1 { font-size: 1.45rem; }
+  #intro h1 { font-size: 2.2rem; }
+  .quiz-opts button { padding: .75rem .8rem; font-size: .9rem; }
+}
+
+/* Bannières de section (images libres de droits) */
+.image.main.banner img { width: 100%; height: 340px; object-fit: cover; object-position: center 30%; border-radius: 4px; }
+.posts .image.fit img { height: 200px; object-fit: cover; object-position: center 30%; }
+@media screen and (max-width: 736px) { .image.main.banner img { height: 210px; } .posts .image.fit img { height: 180px; } }
+
+/* Aperçu des questions */
+.quiz-section h3 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; }
+ol.quiz-preview { font-size: .92rem; line-height: 1.55; padding-left: 1.6rem; margin-bottom: 1rem; }
+ol.quiz-preview li { margin-bottom: .4rem; }
